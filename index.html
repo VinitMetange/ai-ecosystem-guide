@@ -1,0 +1,864 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The AI Ecosystem Guide: AWS, Google, Microsoft, Anthropic, OpenAI</title>
+<meta name="description" content="One-stop interactive guide to the AI and agentic ecosystem: the layers of an AI system, what AWS, Google, Microsoft, Anthropic and OpenAI offer at each layer, open standards, AWS agentic components in depth, and how to choose.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0d1117;--bg2:#131a23;--bg3:#1a2330;--line:#263241;--line2:#33435a;
+  --ink:#e6edf3;--ink2:#a7b4c2;--ink3:#7d8b9a;--accent:#5eead4;--accent2:#38bdf8;--warn:#fbbf24;
+  --aws:#ff9900;--google:#4c8bf5;--microsoft:#22b0f0;--anthropic:#d97757;--openai:#10a37f;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;--sans:"IBM Plex Sans",system-ui,-apple-system,Segoe UI,sans-serif;
+  --radius:10px;--side:270px
+}
+html[data-theme="light"]{
+  --bg:#f7f8fa;--bg2:#ffffff;--bg3:#eef2f6;--line:#dde3ea;--line2:#c8d1dc;
+  --ink:#16202c;--ink2:#46576a;--ink3:#6b7b8d;--accent:#0f766e;--accent2:#0369a1;--warn:#b45309
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:15.5px;line-height:1.65}
+a{color:var(--accent2);text-decoration:none}a:hover{text-decoration:underline}
+code{font-family:var(--mono);font-size:.88em;background:var(--bg3);padding:1px 5px;border-radius:4px}
+h1,h2,h3,h4{font-family:var(--mono);font-weight:600;line-height:1.3;margin:0}
+h2{font-size:1.45rem;margin:0 0 6px}h3{font-size:1.08rem;margin:26px 0 10px}
+p{margin:0 0 12px}
+.topbar{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:14px;padding:10px 20px;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.brand{font-family:var(--mono);font-weight:600;font-size:14px;white-space:nowrap}
+.brand span{color:var(--accent)}
+.search{position:relative;flex:1;max-width:560px}
+.search input{width:100%;padding:9px 12px 9px 34px;border-radius:8px;border:1px solid var(--line2);background:var(--bg2);color:var(--ink);font-family:var(--sans);font-size:14px}
+.search input:focus{outline:2px solid var(--accent);outline-offset:0}
+.search svg{position:absolute;left:10px;top:50%;transform:translateY(-50%);opacity:.6}
+.results{position:absolute;top:calc(100% + 6px);left:0;right:0;max-height:60vh;overflow:auto;background:var(--bg2);border:1px solid var(--line2);border-radius:10px;box-shadow:0 12px 32px rgba(0,0,0,.35);display:none}
+.results.open{display:block}
+.result{display:block;padding:9px 12px;border-bottom:1px solid var(--line);color:var(--ink);cursor:pointer}
+.result:hover,.result.active{background:var(--bg3);text-decoration:none}
+.result small{display:block;color:var(--ink3);font-family:var(--mono);font-size:11px}
+.result mark{background:color-mix(in srgb,var(--accent) 30%,transparent);color:inherit;border-radius:2px}
+.iconbtn{border:1px solid var(--line2);background:var(--bg2);color:var(--ink);border-radius:8px;padding:7px 10px;cursor:pointer;font-family:var(--mono);font-size:12px}
+.iconbtn:hover{border-color:var(--accent)}
+.menu-btn{display:none}
+.layout{display:grid;grid-template-columns:var(--side) 1fr;max-width:1440px;margin:0 auto}
+nav.side{position:sticky;top:57px;height:calc(100vh - 57px);overflow:auto;padding:22px 14px 40px 20px;border-right:1px solid var(--line)}
+nav.side a{display:block;padding:6px 10px;border-radius:7px;color:var(--ink2);font-size:14px;margin-bottom:2px}
+nav.side a:hover{background:var(--bg3);text-decoration:none;color:var(--ink)}
+nav.side a.active{background:color-mix(in srgb,var(--accent) 14%,transparent);color:var(--ink);font-weight:500}
+nav.side .num{font-family:var(--mono);color:var(--ink3);font-size:11px;margin-right:8px}
+nav.side .meta{margin-top:20px;padding:12px;border:1px solid var(--line);border-radius:8px;font-size:12px;color:var(--ink3)}
+main{padding:28px 40px 80px;min-width:0}
+section{padding:34px 0 30px;border-bottom:1px solid var(--line)}
+section:last-child{border-bottom:0}
+.kicker{font-family:var(--mono);font-size:12px;color:var(--accent);letter-spacing:.06em;text-transform:uppercase;margin-bottom:6px}
+.lead{color:var(--ink2);font-size:1.02rem;max-width:880px}
+.hero h1{font-size:2.1rem;margin:4px 0 12px}
+.hero .lead{font-size:1.08rem}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:22px 0 6px}
+.stat{border:1px solid var(--line);background:var(--bg2);border-radius:var(--radius);padding:14px}
+.stat b{display:block;font-family:var(--mono);font-size:1.5rem;color:var(--accent)}
+.stat span{color:var(--ink3);font-size:13px}
+.pillrow{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.pill{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line2);background:var(--bg2);color:var(--ink);border-radius:999px;padding:5px 12px;font-size:13px;cursor:pointer;font-family:var(--sans);user-select:none}
+.pill .dot{width:9px;height:9px;border-radius:50%}
+.pill.off{opacity:.45}
+.pill.on{border-color:var(--accent)}
+.card{border:1px solid var(--line);background:var(--bg2);border-radius:var(--radius);padding:16px 18px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.note{border-left:3px solid var(--warn);background:color-mix(in srgb,var(--warn) 8%,transparent);padding:10px 14px;border-radius:0 8px 8px 0;color:var(--ink2);font-size:14px;margin:14px 0}
+/* stack */
+.stack{display:grid;grid-template-columns:1fr 200px;gap:14px;margin-top:18px}
+.layers{display:flex;flex-direction:column;gap:8px}
+.layer{text-align:left;border:1px solid var(--line2);background:var(--bg2);color:var(--ink);border-radius:10px;padding:12px 16px;cursor:pointer;font-family:var(--sans);transition:border-color .15s,transform .15s}
+.layer:hover{border-color:var(--accent);transform:translateX(3px)}
+.layer.sel{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 10%,var(--bg2))}
+.layer b{font-family:var(--mono);font-size:14px;display:block}
+.layer span{color:var(--ink3);font-size:13px}
+.trust{border:1px dashed var(--line2);border-radius:10px;padding:14px;cursor:pointer;background:var(--bg2);text-align:left;color:var(--ink);font-family:var(--sans)}
+.trust.sel{border-color:var(--accent);border-style:solid}
+.trust b{font-family:var(--mono);font-size:14px;display:block;margin-bottom:6px}
+.trust li{color:var(--ink2);font-size:13px}
+.trust ul{padding-left:18px;margin:0}
+.detail{margin-top:16px;border:1px solid var(--line);border-radius:var(--radius);background:var(--bg2);padding:18px}
+.detail h3{margin-top:0}
+.vgrid{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-top:12px}
+.vcell{border:1px solid var(--line);border-radius:8px;padding:10px;font-size:13px;background:var(--bg)}
+.vcell .vname{font-family:var(--mono);font-size:12px;font-weight:600;margin-bottom:6px;display:flex;align-items:center;gap:6px}
+.vcell .row{color:var(--ink3);font-size:11px;font-family:var(--mono);margin-top:6px}
+/* tables */
+.tablewrap{overflow:auto;border:1px solid var(--line);border-radius:var(--radius);margin:12px 0;background:var(--bg2)}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{padding:9px 12px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+th{font-family:var(--mono);font-size:12px;color:var(--ink2);background:var(--bg3);position:sticky;top:0;z-index:1;font-weight:600}
+tr:last-child td{border-bottom:0}
+tbody tr:hover td{background:color-mix(in srgb,var(--accent) 5%,transparent)}
+td:first-child{font-weight:500}
+.matrix td:first-child,.matrix th:first-child{position:sticky;left:0;background:var(--bg2);z-index:2;min-width:170px}
+.matrix th:first-child{background:var(--bg3);z-index:3}
+.matrix td{min-width:170px}
+.hide{display:none!important}
+.hl{background:color-mix(in srgb,var(--accent) 22%,transparent);border-radius:2px}
+/* tabs */
+.tabs{display:flex;flex-wrap:wrap;gap:6px;border-bottom:1px solid var(--line);margin-top:16px}
+.tab{border:1px solid transparent;border-bottom:0;background:none;color:var(--ink2);padding:9px 14px;cursor:pointer;font-family:var(--mono);font-size:13px;border-radius:8px 8px 0 0;display:flex;align-items:center;gap:7px}
+.tab.active{background:var(--bg2);border-color:var(--line);color:var(--ink);margin-bottom:-1px}
+.tabpanel{border:1px solid var(--line);border-top:0;border-radius:0 0 var(--radius) var(--radius);padding:18px;background:var(--bg2)}
+.areas{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px;margin-top:12px}
+.area{border:1px solid var(--line);border-radius:9px;padding:13px 14px;background:var(--bg)}
+.area h4{font-size:13px;color:var(--accent);margin-bottom:6px}
+.area .comp{font-size:14px;margin-bottom:6px}
+.area .what{font-size:13px;color:var(--ink3)}
+.sw{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.sw div{border:1px solid var(--line);border-radius:9px;padding:12px 14px;font-size:14px}
+.sw b{font-family:var(--mono);font-size:12px;display:block;margin-bottom:4px}
+.sw .s b{color:var(--accent)}.sw .w b{color:var(--warn)}
+/* accordion */
+details.acc{border:1px solid var(--line);border-radius:var(--radius);background:var(--bg2);margin:10px 0}
+details.acc summary{cursor:pointer;padding:13px 16px;font-family:var(--mono);font-weight:600;font-size:14px;list-style:none;display:flex;justify-content:space-between;align-items:center}
+details.acc summary::-webkit-details-marker{display:none}
+details.acc summary .count{color:var(--ink3);font-weight:400;font-size:12px}
+details.acc summary::after{content:"+";font-size:18px;color:var(--ink3);margin-left:10px}
+details.acc[open] summary::after{content:"-"}
+details.acc .accbody{padding:0 16px 14px}
+details.acc .tablewrap{margin:6px 0 0}
+.toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}
+.filter{padding:8px 12px;border-radius:8px;border:1px solid var(--line2);background:var(--bg2);color:var(--ink);font-family:var(--sans);font-size:14px;min-width:260px}
+/* choose */
+.needs{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px;margin-top:12px}
+.need{text-align:left;border:1px solid var(--line2);background:var(--bg2);color:var(--ink);border-radius:9px;padding:12px 14px;cursor:pointer;font-family:var(--sans);font-size:14px}
+.need:hover{border-color:var(--accent)}
+.need.sel{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 10%,var(--bg2))}
+.answer{margin-top:14px}
+.answer .card b{font-family:var(--mono);color:var(--accent)}
+/* checklist */
+.check{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--line);font-size:14px}
+.check input{margin-top:5px;accent-color:var(--accent);width:16px;height:16px}
+.check.done span{color:var(--ink3);text-decoration:line-through}
+.progress{height:8px;background:var(--bg3);border-radius:99px;overflow:hidden;margin:8px 0 4px}
+.progress div{height:100%;background:var(--accent);width:0;transition:width .3s}
+/* glossary */
+.gloss{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px;margin-top:12px}
+.term{border:1px solid var(--line);border-radius:9px;padding:12px 14px;background:var(--bg2)}
+.term b{font-family:var(--mono);font-size:13px;color:var(--accent);display:block;margin-bottom:4px}
+.term span{font-size:14px;color:var(--ink2)}
+/* flashcards */
+.flash{perspective:1000px;margin-top:12px}
+.fc{position:relative;height:170px;cursor:pointer}
+.fc .face{position:absolute;inset:0;border:1px solid var(--line2);border-radius:12px;background:var(--bg2);display:flex;align-items:center;justify-content:center;text-align:center;padding:22px;backface-visibility:hidden;transition:transform .45s}
+.fc .front{font-family:var(--mono);font-size:1.2rem}
+.fc .back{transform:rotateY(180deg);color:var(--ink2)}
+.fc.flip .front{transform:rotateY(180deg)}.fc.flip .back{transform:rotateY(360deg)}
+.fcnav{display:flex;gap:8px;align-items:center;justify-content:center;margin-top:10px;font-family:var(--mono);font-size:13px;color:var(--ink3)}
+svg text{font-family:var(--sans)}
+.arch{width:100%;height:auto;margin-top:10px;border:1px solid var(--line);border-radius:var(--radius);background:var(--bg2)}
+.arch .bx{fill:var(--bg);stroke:var(--line2);stroke-width:1.2}
+.arch .bxa{fill:color-mix(in srgb,var(--accent) 14%,var(--bg));stroke:var(--accent);stroke-width:2}
+.arch .band{fill:var(--bg3);stroke:var(--line2)}
+.arch .t1{fill:var(--ink);font-size:13px;font-weight:600}
+.arch .t2{fill:var(--ink3);font-size:11.5px}
+.arch .ln{stroke:var(--ink3);stroke-width:1.2;fill:none}
+.arch .dash{stroke:var(--line2);stroke-dasharray:4 4;fill:none}
+footer{padding:30px 0 10px;color:var(--ink3);font-size:13px}
+.totop{position:fixed;right:18px;bottom:18px;z-index:40;display:none}
+.totop.show{display:block}
+@media (max-width:1100px){.vgrid{grid-template-columns:repeat(2,1fr)}.grid3{grid-template-columns:1fr 1fr}}
+@media (max-width:900px){
+  .layout{grid-template-columns:1fr}
+  nav.side{position:fixed;left:0;top:57px;width:280px;background:var(--bg);z-index:60;transform:translateX(-100%);transition:transform .2s;border-right:1px solid var(--line)}
+  nav.side.open{transform:none}
+  .menu-btn{display:inline-block}
+  main{padding:20px 18px 60px}
+  .stack{grid-template-columns:1fr}.grid2,.grid3,.sw{grid-template-columns:1fr}
+  .vgrid{grid-template-columns:1fr}
+  .brand{display:none}
+}
+@media print{.topbar,nav.side,.totop{display:none}.layout{display:block}details.acc{break-inside:avoid}}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <button class="iconbtn menu-btn" id="menuBtn" aria-label="Open sections menu">Menu</button>
+  <div class="brand">AI <span>Ecosystem</span> Guide</div>
+  <div class="search">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+    <input id="q" type="search" placeholder="Search every service, term and vendor (press /)" autocomplete="off" aria-label="Search the guide">
+    <div class="results" id="results" role="listbox"></div>
+  </div>
+  <button class="iconbtn" id="themeBtn" aria-label="Toggle light and dark theme">Light</button>
+</header>
+
+<div class="layout">
+<nav class="side" id="side" aria-label="Sections"></nav>
+<main id="main">
+
+<section id="overview" class="hero">
+  <div class="kicker">Field guide · verified 15 Dec 2026</div>
+  <h1>The AI Ecosystem Guide</h1>
+  <p class="lead">One place to understand the whole AI ecosystem: the layers every AI system is built from, what AWS, Google, Microsoft, Anthropic and OpenAI offer at each layer, the open standards that connect them, AWS agentic components in depth, core agentic design concepts, and how to choose.</p>
+  <div class="stats" id="stats"></div>
+  <div class="note">Product names change fast. Vendor sections were checked against official pages on 15 Dec 2026; long-standing services and general concepts come from background knowledge. Verify anything time-sensitive against the linked sources before relying on it.</div>
+  <h3>How to use this guide</h3>
+  <div class="grid3">
+    <div class="card"><b style="font-family:var(--mono)">New to AI systems?</b><p style="margin:6px 0 0;color:var(--ink2);font-size:14px">Start with the stack, then the glossary, then the flashcards.</p></div>
+    <div class="card"><b style="font-family:var(--mono)">Comparing vendors?</b><p style="margin:6px 0 0;color:var(--ink2);font-size:14px">Use the matrix with vendor filters, then each vendor tab and the decision guide.</p></div>
+    <div class="card"><b style="font-family:var(--mono)">Building on AWS?</b><p style="margin:6px 0 0;color:var(--ink2);font-size:14px">Go to the AWS deep dive and the production checklist.</p></div>
+  </div>
+</section>
+
+<section id="stack">
+  <div class="kicker">01</div>
+  <h2>The layers of an AI system</h2>
+  <p class="lead">Every AI system stacks six layers, wrapped in a trust layer. Place any new product in a layer first: that tells you what it replaces, what it needs and who it competes with. Click a layer to see what each vendor offers there.</p>
+  <div class="stack">
+    <div class="layers" id="layers"></div>
+    <button class="trust" id="trustBtn" data-layer="trust"><b>Trust layer</b><span style="color:var(--ink3);font-size:12px">applies to all layers</span><ul style="margin-top:8px"><li>Guardrails</li><li>Identity and access</li><li>Governance and agent registries</li><li>Observability</li><li>Evaluations</li><li>Security and audit</li></ul></button>
+  </div>
+  <div class="detail" id="layerDetail"></div>
+</section>
+
+<section id="matrix">
+  <div class="kicker">02</div>
+  <h2>Who offers what</h2>
+  <p class="lead">The three clouds cover every layer and host many vendors' models. The two model labs lead on models, agent SDKs and coding agents, and sell through their own platforms and the clouds. Toggle vendors to compare side by side.</p>
+  <div class="pillrow" id="vendorPills"></div>
+  <div class="toolbar"><input class="filter" id="matrixFilter" type="search" placeholder="Filter rows, e.g. memory, MCP, guardrails"></div>
+  <div class="tablewrap"><table class="matrix" id="matrixTable"></table></div>
+  <p style="color:var(--ink2);font-size:14px"><b>Where each lab's models run:</b> Claude is available on Amazon Bedrock, Google's Gemini Enterprise Agent Platform and Microsoft Foundry as well as Anthropic's own API. OpenAI models run on OpenAI's API and Microsoft Foundry; open-weight gpt-oss runs anywhere. Gemini runs on Google; Nova on AWS.</p>
+</section>
+
+<section id="vendors">
+  <div class="kicker">03</div>
+  <h2>Vendor deep dives</h2>
+  <p class="lead">Each vendor's strategy, every major component, and its strengths and watch-outs.</p>
+  <div class="tabs" id="vendorTabs" role="tablist"></div>
+  <div class="tabpanel" id="vendorPanel"></div>
+</section>
+
+<section id="aws">
+  <div class="kicker">04</div>
+  <h2>AWS agentic components in depth</h2>
+  <p class="lead">Every AWS service and component for a production multi-agent system, grouped by layer: what it is and how you use it. Expand a group or filter across all of them.</p>
+  <h3>Reference architecture</h3>
+  <p style="color:var(--ink2);font-size:14px">A supervisor routes to specialist agents. Each has its own role and runtime but reaches models, tools, memory and knowledge only through shared, governed services.</p>
+  <svg class="arch" viewBox="0 0 760 672" role="img" aria-label="Multi-agent reference architecture on AWS">
+    <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#7d8b9a"/></marker></defs>
+    <text class="t1" x="24" y="34" style="font-size:15px">Supervisor routes to specialists; all share one governed set of agent services</text>
+    <g class="ln"><path d="M224 84H258" marker-end="url(#ar)"/><path d="M380 112V150" marker-end="url(#ar)"/><path d="M380 208V246" marker-end="url(#ar)"/><path d="M380 228H124V246" marker-end="url(#ar)"/><path d="M380 228H636V246" marker-end="url(#ar)"/><path d="M124 304V342" marker-end="url(#ar)"/><path d="M380 304V342" marker-end="url(#ar)"/><path d="M636 304V342" marker-end="url(#ar)"/><path d="M196 472V494" marker-end="url(#ar)"/><path d="M564 472V494" marker-end="url(#ar)"/></g>
+    <rect class="bx" x="24" y="56" width="200" height="56" rx="8"/><text class="t1" x="124" y="80" text-anchor="middle">Users and channels</text><text class="t2" x="124" y="96" text-anchor="middle">Chat, web, alerts, tickets</text>
+    <rect class="bx" x="260" y="56" width="240" height="56" rx="8"/><text class="t1" x="380" y="80" text-anchor="middle">API Gateway</text><text class="t2" x="380" y="96" text-anchor="middle">WAF, Cognito JWT, throttling</text>
+    <rect class="bxa" x="260" y="152" width="240" height="56" rx="8"/><text class="t1" x="380" y="176" text-anchor="middle">Supervisor agent</text><text class="t2" x="380" y="192" text-anchor="middle">AgentCore Runtime; plans, routes</text>
+    <rect class="bx" x="24" y="248" width="200" height="56" rx="8"/><text class="t1" x="124" y="272" text-anchor="middle">Research agent</text><text class="t2" x="124" y="288" text-anchor="middle">own role, runtime, memory</text>
+    <rect class="bx" x="280" y="248" width="200" height="56" rx="8"/><text class="t1" x="380" y="272" text-anchor="middle">Analysis agent</text><text class="t2" x="380" y="288" text-anchor="middle">own role, runtime, memory</text>
+    <rect class="bx" x="536" y="248" width="200" height="56" rx="8"/><text class="t1" x="636" y="272" text-anchor="middle">Action agent</text><text class="t2" x="636" y="288" text-anchor="middle">own role, runtime, memory</text>
+    <rect class="dash" x="24" y="344" width="712" height="128" rx="8"/><text class="t1" x="40" y="368">Shared agent services (AgentCore and Bedrock)</text>
+    <rect class="bx" x="40" y="384" width="158" height="72" rx="8"/><text class="t1" x="56" y="408">Bedrock models</text><text class="t2" x="56" y="424">Converse, routing</text><text class="t2" x="56" y="440">Guardrails on I/O</text>
+    <rect class="bx" x="214" y="384" width="158" height="72" rx="8"/><text class="t1" x="230" y="408">AgentCore Gateway</text><text class="t2" x="230" y="424">Tools as MCP</text><text class="t2" x="230" y="440">Cedar Policy checks</text>
+    <rect class="bx" x="388" y="384" width="158" height="72" rx="8"/><text class="t1" x="404" y="408">Memory, Identity</text><text class="t2" x="404" y="424">Context, facts</text><text class="t2" x="404" y="440">Token vault, OAuth</text>
+    <rect class="bx" x="562" y="384" width="158" height="72" rx="8"/><text class="t1" x="578" y="408">Knowledge Bases</text><text class="t2" x="578" y="424">RAG over S3 docs</text><text class="t2" x="578" y="440">OpenSearch vectors</text>
+    <rect class="bx" x="24" y="496" width="344" height="56" rx="8"/><text class="t1" x="196" y="520" text-anchor="middle">Tools</text><text class="t2" x="196" y="536" text-anchor="middle">Lambda functions, enterprise APIs, MCP servers</text>
+    <rect class="bx" x="392" y="496" width="344" height="56" rx="8"/><text class="t1" x="564" y="520" text-anchor="middle">State and files</text><text class="t2" x="564" y="536" text-anchor="middle">DynamoDB state and idempotency, S3 artifacts</text>
+    <rect class="band" x="24" y="576" width="712" height="72" rx="8"/><text class="t1" x="40" y="600">Across everything: observability, security, governance</text><text class="t2" x="40" y="616">AgentCore Observability, CloudWatch, X-Ray, AgentCore Evaluations</text><text class="t2" x="40" y="632">IAM role per agent, VPC endpoints, KMS, CloudTrail, Control Tower landing zone</text>
+  </svg>
+  <h3>All components</h3>
+  <div class="toolbar"><input class="filter" id="awsFilter" type="search" placeholder="Filter AWS components, e.g. memory, IAM, vector"><button class="iconbtn" id="expandAll">Expand all</button><button class="iconbtn" id="collapseAll">Collapse all</button></div>
+  <div id="awsDeep"></div>
+</section>
+
+<section id="concepts">
+  <div class="kicker">05</div>
+  <h2>Agentic design concepts</h2>
+  <p class="lead">The vendor-neutral ideas behind every agent platform: orchestration patterns, design patterns, memory types, failure handling and what makes an agent production-ready.</p>
+  <h3>Multi-agent orchestration patterns</h3>
+  <div class="tablewrap"><table id="patternsTable"></table></div>
+  <p style="color:var(--ink2);font-size:14px">Rule of thumb: use the least autonomy that solves the problem. Each step up in autonomy costs predictability.</p>
+  <h3>Agentic design patterns</h3>
+  <div class="areas" id="designPatterns"></div>
+  <h3>Memory types</h3>
+  <div class="tablewrap"><table id="memoryTable"></table></div>
+  <h3>Failure handling in agent chains</h3>
+  <div class="areas" id="failureCards"></div>
+  <h3>Production readiness checklist</h3>
+  <p style="color:var(--ink2);font-size:14px">Tick items as you go. Progress is kept in this browser only.</p>
+  <div class="progress"><div id="progBar"></div></div>
+  <div style="font-family:var(--mono);font-size:12px;color:var(--ink3)" id="progText"></div>
+  <div id="checklist"></div>
+</section>
+
+<section id="open">
+  <div class="kicker">06</div>
+  <h2>Open protocols and open source</h2>
+  <p class="lead">Open standards let agents from different vendors work together; open-source tools reduce lock-in. Every vendor above now supports most of these.</p>
+  <h3>Protocols and standards</h3>
+  <div class="tablewrap"><table id="protoTable"></table></div>
+  <h3>MCP vs A2A at a glance</h3>
+  <div class="grid2">
+    <div class="card"><b style="font-family:var(--mono);color:var(--accent)">MCP: agent to tools</b><p style="margin:8px 0 0;font-size:14px;color:var(--ink2)">Client-server protocol over JSON-RPC. Servers expose tools (actions the model calls), resources (data the app loads) and prompts (templates the user picks). Clients can offer sampling, roots and elicitation. Transports: stdio for local, Streamable HTTP for remote. Remote auth uses OAuth 2.1 with tokens bound to each server; never pass a user's token through to downstream APIs.</p></div>
+    <div class="card"><b style="font-family:var(--mono);color:var(--accent)">A2A: agent to agent</b><p style="margin:8px 0 0;font-size:14px;color:var(--ink2)">Each agent publishes an agent card describing its skills and endpoint. Agents send tasks and messages over HTTP, including long-running tasks with status updates. Solves collaboration between agents built by different teams or vendors. MCP and A2A are complementary layers.</p></div>
+  </div>
+  <h3>MCP security risks</h3>
+  <div class="tablewrap"><table id="mcpRiskTable"></table></div>
+  <h3>Open-source agent frameworks</h3>
+  <div class="tablewrap"><table id="fwTable"></table></div>
+  <h3>Open models, serving and tooling</h3>
+  <div class="areas" id="openList"></div>
+</section>
+
+<section id="choose">
+  <div class="kicker">07</div>
+  <h2>How to choose</h2>
+  <p class="lead">Start from where your data, users and security controls already live, then choose models per task. Most enterprises end up multi-model on one primary cloud, joined by open standards. Pick a need to see the usual choice.</p>
+  <div class="needs" id="needs"></div>
+  <div class="answer" id="answer"></div>
+  <h3>Common multi-vendor patterns</h3>
+  <div class="areas" id="patterns2"></div>
+  <h3>Questions to ask any vendor</h3>
+  <div class="card"><ul id="vendorQs" style="margin:0;padding-left:20px"></ul></div>
+</section>
+
+<section id="glossary">
+  <div class="kicker">08</div>
+  <h2>Glossary and flashcards</h2>
+  <p class="lead">Key terms in plain language. Filter the list, or test yourself with flashcards.</p>
+  <h3>Flashcards</h3>
+  <div class="flash"><div class="fc" id="fc" tabindex="0" role="button" aria-label="Flashcard, press to flip"><div class="face front" id="fcFront"></div><div class="face back" id="fcBack"></div></div></div>
+  <div class="fcnav"><button class="iconbtn" id="fcPrev">Prev</button><span id="fcPos"></span><button class="iconbtn" id="fcFlip">Flip</button><button class="iconbtn" id="fcShuffle">Shuffle</button><button class="iconbtn" id="fcNext">Next</button></div>
+  <h3>All terms</h3>
+  <div class="toolbar"><input class="filter" id="glossFilter" type="search" placeholder="Filter terms"></div>
+  <div class="gloss" id="gloss"></div>
+</section>
+
+<section id="sources">
+  <div class="kicker">09</div>
+  <h2>Sources</h2>
+  <p class="lead">Vendor facts were checked on 15 Dec 2026 against these pages.</p>
+  <div class="grid2" id="sourceList"></div>
+  <footer>Compiled by <a href="https://vinitmetange.github.io" rel="noopener">Vinit Metange</a>. Last verified 15 Dec 2026. Corrections welcome via the repository's issues.</footer>
+</section>
+
+</main>
+</div>
+<button class="iconbtn totop" id="toTop" aria-label="Back to top">Top</button>
+
+<script>
+const VENDORS=[
+ {id:"aws",name:"AWS",color:"var(--aws)"},
+ {id:"google",name:"Google",color:"var(--google)"},
+ {id:"microsoft",name:"Microsoft",color:"var(--microsoft)"},
+ {id:"anthropic",name:"Anthropic",color:"var(--anthropic)"},
+ {id:"openai",name:"OpenAI",color:"var(--openai)"}
+];
+
+const SECTIONS=[["overview","Overview"],["stack","The AI stack"],["matrix","Who offers what"],["vendors","Vendor deep dives"],["aws","AWS in depth"],["concepts","Agentic concepts"],["open","Open standards"],["choose","How to choose"],["glossary","Glossary"],["sources","Sources"]];
+
+const MATRIX=[
+ ["Own frontier models","Amazon Nova","Gemini 4 (Argon, Neon), Gemini 3.x Flash; Gemma 4 (open)","MAI models; hosts OpenAI and others","Claude: Opus, Sonnet, Haiku; Fable and Mythos tier","GPT-5.6 Sol, Terra, Luna; gpt-oss (open-weight)"],
+ ["Model platform","Amazon Bedrock","Gemini Enterprise Agent Platform (formerly Vertex AI), Model Garden","Microsoft Foundry (models catalog, Azure OpenAI)","Claude Developer Platform (API)","OpenAI API platform"],
+ ["Main model API","Converse API","Gemini API / Interactions API","Foundry Models API, Responses API","Messages API","Responses API"],
+ ["Agent framework (code)","Strands Agents SDK","Agent Development Kit (ADK)","Microsoft Agent Framework","Claude Agent SDK","OpenAI Agents SDK"],
+ ["Managed agent runtime","AgentCore Runtime and Harness","Agent Runtime (Agent Engine)","Foundry Agent Service (hosted agents)","Claude Managed Agents","Agents API (beta)"],
+ ["Low-code agent builder","Bedrock Agents, Amazon Quick Suite","Agent Studio","Copilot Studio","Claude apps with Skills","ChatGPT Workspace Agents"],
+ ["Tool gateway / MCP","AgentCore Gateway","Agent Gateway","Foundry toolboxes, MCP support","MCP (created it), MCP connector","Connector Registry, MCP support"],
+ ["Agent memory","AgentCore Memory","Memory Bank","Foundry memory","Managed Agents state, memory tool","Agents SDK memory, Conversations API"],
+ ["Agent identity and governance","AgentCore Identity and Policy","Agent Identity, Agent Registry","Entra Agent ID, Agent 365","Scoped permissions in Managed Agents","Admin controls, Connector Registry"],
+ ["Safety guardrails","Bedrock Guardrails","Model Armor","Azure AI Content Safety (Prompt Shields)","Model-level safeguards, Constitutional AI","Moderation API, model safeguards"],
+ ["RAG and search","Bedrock Knowledge Bases, Kendra","RAG Engine, Vector Search, Vertex AI Search","Azure AI Search, Foundry IQ","Files API, web search tool","File search, web search tools"],
+ ["Observability and evals","AgentCore Observability and Evaluations, CloudWatch","Agent Observability, Cloud Trace, evaluation service","Foundry observability and evaluations, Azure Monitor","Console tracing and analytics","Agents SDK tracing (hosted Evals retired 30 Nov 2026)"],
+ ["Coding agent","Kiro, Amazon Q Developer","Gemini Code Assist, Jules, Gemini CLI","GitHub Copilot, Copilot SDK","Claude Code, Claude Security","Codex"],
+ ["Workplace assistant","Amazon Quick Suite","Gemini Enterprise app, Gemini in Workspace","Microsoft 365 Copilot","Claude apps; Claude for M365 and Workspace","ChatGPT Enterprise, ChatGPT Work"],
+ ["AI chips","Trainium, Inferentia","TPU","Maia","Runs on AWS, Google and Nvidia hardware","Runs mainly on Azure and partners"]
+];
+
+const LAYERS=[
+ {id:"apps",name:"Applications",line:"Assistants, copilots, coding agents: ChatGPT, Claude, M365 Copilot, Gemini, Codex",does:"What people actually use: assistants, copilots, coding agents and AI features inside products.",q:"Where do users work today? Build or buy?",rows:["Workplace assistant","Coding agent"]},
+ {id:"agents",name:"Agents and orchestration",line:"Harness, frameworks (LangGraph, ADK, Agents SDKs), managed runtimes, multi-agent",does:"The loop that plans, calls tools, keeps state and coordinates multiple agents.",q:"Which framework, which runtime, how much autonomy?",rows:["Agent framework (code)","Managed agent runtime","Low-code agent builder"]},
+ {id:"tools",name:"Tools and protocols",line:"MCP to tools and data, A2A between agents, APIs, browser and code sandboxes",does:"How agents act: APIs, MCP servers, other agents through A2A, sandboxes for code and browsing.",q:"Which systems can agents touch, and with whose permissions?",rows:["Tool gateway / MCP"]},
+ {id:"knowledge",name:"Knowledge and memory",line:"RAG, vector stores, enterprise search, short- and long-term agent memory",does:"Company data retrieved for grounding, plus what agents remember across turns and sessions.",q:"How fresh, how permissioned, how accurate is retrieval?",rows:["RAG and search","Agent memory"]},
+ {id:"models",name:"Models",line:"Frontier, small and open-weight models: Claude, GPT, Gemini, Nova, Llama",does:"The reasoning engine: frontier models for hard tasks, small models for speed and cost, open weights for control.",q:"Which model per task, and where does it run?",rows:["Own frontier models","Model platform","Main model API"]},
+ {id:"infra",name:"Infrastructure",line:"GPUs, TPUs, Trainium; cloud compute, networking and model serving",does:"Chips, cloud capacity and serving software.",q:"Capacity, cost per token, data residency.",rows:["AI chips"]},
+ {id:"trust",name:"Trust layer",line:"",does:"Guardrails, identity, governance, observability, evaluations and audit, applied across every layer.",q:"Can we prove it is safe, correct and compliant?",rows:["Agent identity and governance","Safety guardrails","Observability and evals"]}
+];
+
+const VD={
+ aws:{strategy:"Choice and control: many models behind one API (Bedrock), a modular, framework-agnostic agent platform (AgentCore), and the deepest infrastructure, security and governance layer. See the AWS deep dive section for every component.",
+  areas:[
+   ["Models","Amazon Bedrock with Claude, Nova, Llama, Mistral and others; Bedrock Marketplace","One managed API to many models; cross-region inference, provisioned throughput, batch, prompt caching, intelligent prompt routing"],
+   ["Model customisation","Bedrock fine-tuning, distillation, Custom Model Import; SageMaker AI and HyperPod","Adapt foundation models or train and host your own"],
+   ["Agent platform","Bedrock AgentCore: Runtime, Harness, Gateway, Memory, Identity, Policy, Observability, Evaluations, Code Interpreter, Browser","Run any framework's agents in production with isolation, tools, memory, identity and controls"],
+   ["Agent frameworks","Strands Agents SDK; also LangGraph, CrewAI, LlamaIndex on AgentCore","Write the agent's reasoning loop"],
+   ["Simpler agents","Bedrock Agents, multi-agent collaboration, Flows","Managed agent builder with less code"],
+   ["Knowledge","Bedrock Knowledge Bases (incl. GraphRAG, structured data), Kendra, Bedrock Data Automation, S3 Vectors, OpenSearch","RAG and document understanding"],
+   ["Safety","Bedrock Guardrails: content, prompt attack, denied topics, PII, contextual grounding, Automated Reasoning checks","Filter inputs and outputs for any model through ApplyGuardrail"],
+   ["Orchestration and compute","Step Functions, Lambda (incl. durable functions), ECS, EKS, EventBridge, SQS","Workflows, tools and event-driven agents"],
+   ["Security and governance","IAM, Identity Center, Cognito, Verified Permissions, KMS, VPC endpoints, Control Tower, Organizations, CloudTrail","Identity, isolation, audit and multi-account control"],
+   ["Observability","CloudWatch (incl. generative AI observability), X-Ray, ADOT","Traces, metrics, cost and KPIs"],
+   ["Applications","Amazon Quick Suite, Amazon Q Developer, Kiro (spec-driven AI IDE), Amazon Connect","Ready-made AI for employees, developers and customer service"],
+   ["Silicon","Trainium (training), Inferentia (inference), Nvidia GPU instances","Lower-cost compute for training and serving"]],
+  s:"Model choice, mature security and networking, AgentCore's modular design, fit for enterprises already on AWS.",w:"Many services to assemble; you design more of the architecture yourself."},
+ google:{strategy:"One integrated stack, from TPUs and Gemini models to a governed agent platform and an employee-facing app. In April 2026 Vertex AI became the Gemini Enterprise Agent Platform; all former Vertex AI services and new features now ship through it.",
+  areas:[
+   ["Models","Gemini 4 Argon (frontier), Gemini 4 Neon, Gemini 3.x Flash and Flash-Lite, image models (Nano Banana, Gemini Flash Image), Gemma 4 (open); Model Garden with 200+ models incl. Claude, Llama, Grok","First-party and partner models on one platform"],
+   ["Build","Agent Studio (low-code, visual); Agent Development Kit (ADK, open-source, code-first, model-agnostic); pre-built agents library","Create agents with or without code"],
+   ["Run","Agent Runtime (formerly Agent Engine): deploy from SDK, source or containers; sessions; Memory Bank; also Cloud Run and GKE","Managed hosting and state for agents"],
+   ["Connect","Agent Gateway (GA June 2026): one control point for agent-to-tool and agent-to-agent traffic, MCP servers, token budgets, VPC controls; A2A protocol","Secure, governed connectivity between agents, tools and models"],
+   ["Govern","Agent Identity (a cryptographic ID per agent), Agent Registry, policy engine","Every agent traceable and authorised, including third-party agents"],
+   ["Safety","Model Armor: screens prompts and responses for injection, jailbreaks, sensitive data and harmful content; enforceable on Agent Gateway","Central content security guardrails"],
+   ["Knowledge","RAG Engine, Vector Search, Vertex AI Search, BigQuery","Ground agents in enterprise data"],
+   ["Observe and evaluate","Agent Observability, Cloud Trace integration, Cloud Monitoring, evaluation service incl. sandboxed environment-based evaluation","Trace, monitor and score agents"],
+   ["Customise","Supervised fine-tuning for Gemini models, provisioned throughput","Adapt and reserve model capacity"],
+   ["Applications","Gemini Enterprise app, Gemini in Google Workspace, Gemini Code Assist, Gemini CLI, Jules, Gemini Enterprise for Customer Experience","AI for employees, developers and customer service"],
+   ["Silicon","TPUs, plus Nvidia GPUs","Training and serving at scale"]],
+  s:"Tight integration from chips to app, strong governance (identity, registry, gateway), A2A leadership, BigQuery data platform.",w:"Naming changes are frequent; check current names against the release notes."},
+ microsoft:{strategy:"Put agents where people already work (Microsoft 365, Teams, GitHub) and govern them with the same identity and compliance stack (Entra, Purview, Defender). Build in Copilot Studio (low-code) or Microsoft Foundry (pro-code); manage in Agent 365.",
+  areas:[
+   ["Models","Microsoft Foundry models catalog: Azure OpenAI (GPT-5.6 family), Anthropic Claude, Meta Llama, Mistral, DeepSeek, xAI, Microsoft MAI and Phi","One catalogue and API for many models under Azure's enterprise controls"],
+   ["Pro-code platform","Microsoft Foundry (formerly Azure AI Foundry)","Build, evaluate, deploy and monitor AI apps and agents"],
+   ["Agent runtime","Foundry Agent Service: hosted agents, long-running agents and routines, memory (preview), toolboxes (preview), voice; framework-agnostic","Run agents built with Agent Framework, LangGraph, Claude Agent SDK, GitHub Copilot SDK and others"],
+   ["Agent framework","Microsoft Agent Framework: open-source, Python and .NET; successor to Semantic Kernel and AutoGen","Code-first single and multi-agent orchestration"],
+   ["Low-code","Copilot Studio; Agent Builder in Microsoft 365 Copilot","Business users build agents with knowledge, actions and workflows"],
+   ["Distribution","Publish agents to Teams and Microsoft 365 Copilot; Microsoft 365 Agents SDK and Toolkit","Deliver agents inside the apps employees already use"],
+   ["Governance","Agent 365; Entra Agent ID; Purview for AI data security; Defender for AI","Enterprise control over agent sprawl, data and threats"],
+   ["Safety","Azure AI Content Safety: harm filters, Prompt Shields, groundedness detection, protected material detection","Guardrails for inputs and outputs"],
+   ["Knowledge","Azure AI Search (hybrid and vector), Foundry IQ, SharePoint and Microsoft Graph connectors","Ground agents in enterprise content"],
+   ["Observe and evaluate","Foundry observability and evaluations, Azure Monitor, Application Insights, OpenTelemetry tracing","Quality, safety and performance monitoring"],
+   ["Applications","Microsoft 365 Copilot and its agents, Dynamics 365 agents, GitHub Copilot (incl. coding agent)","AI across productivity, business apps and software development"],
+   ["Silicon","Maia accelerators, Cobalt CPUs, Nvidia GPUs","Azure AI infrastructure"]],
+  s:"Distribution into Microsoft 365 and Teams, identity and compliance integration, multi-model Foundry including OpenAI and Anthropic.",w:"Two build paths and frequent renames; pick by builder skill and where the agent will live."},
+ anthropic:{strategy:"Frontier models focused on reliability, coding and agentic work, plus the open standards agents run on (Anthropic created MCP and the Agent Skills format). Sold through Anthropic's platform and apps and through AWS, Google and Microsoft.",
+  areas:[
+   ["Models","Claude Opus 5.5 (complex work), Sonnet 5.5 (balanced), Haiku 5.5 (fast, low cost); Mythos tier above Opus: Claude Fable 5.2 (public, extra safeguards for biology and cybersecurity) and Claude Mythos 5.2 (restricted, Project Glasswing)","Pick by difficulty, speed and cost; same API across tiers"],
+   ["Claude Developer Platform","Messages API; tool use; extended thinking; prompt caching; batch processing; Files API; structured outputs","Core building blocks for apps and agents"],
+   ["Built-in tools","Web search and web fetch, code execution, computer use, memory tool, MCP connector","Capabilities without writing the tool yourself"],
+   ["Agent Skills","Folders of instructions, scripts and resources Claude loads when relevant; open standard since Dec 2025; Skills over MCP in public beta since Nov 2026","Teach agents repeatable workflows once, reuse everywhere"],
+   ["Claude Agent SDK","The harness behind Claude Code, in Python and TypeScript: tools, file and shell access, subagents, context management, permissions","Build custom agents in code"],
+   ["Claude Managed Agents","Composable APIs for cloud-hosted agents: managed harness, sandboxed execution, state and memory, credentials and scoped permissions, tracing, scheduled runs; public beta since Apr 2026; tokens plus $0.08 per session-hour","Production agents without building infrastructure; multi-agent coordination in research preview"],
+   ["MCP","Model Context Protocol, created by Anthropic, now an open standard; Tasks and Elicitation generally available in Claude","The standard way agents reach tools and data"],
+   ["Coding and security","Claude Code (terminal, IDE, web, desktop, mobile); Claude Security (finds and patches vulnerabilities)","Software development and security teams"],
+   ["Applications","Claude apps (web, desktop, mobile); Claude in Chrome; Claude for Microsoft 365 and Google Workspace; Claude Tag (team agent in Slack)","Claude where people work"],
+   ["Where it runs","Claude Developer Platform, Amazon Bedrock, Google Gemini Enterprise Agent Platform, Microsoft Foundry","Use Claude inside your existing cloud contract and controls"]],
+  s:"Strong coding and agentic performance, open standards (MCP, Skills), available on all three clouds.",w:"Some newer platform features arrive on Anthropic's own API before partner clouds."},
+ openai:{strategy:"Frontier models plus a code-first developer stack (Responses API and Agents SDK), with ChatGPT and Codex as main products. In 2026 it moved away from visual and hosted builder tools toward code you own.",
+  areas:[
+   ["Models","GPT-5.6 family (GA 9 Jul 2026): Sol (flagship), Terra (balanced), Luna (fast, low cost); tiers persist across generations; reasoning effort settings; gpt-oss open-weight; image, audio and realtime models","Pick tier by difficulty and cost; open weights for self-hosting"],
+   ["Core API","Responses API (recommended for new work); Conversations API; Chat Completions (simple stateless calls); Realtime API (voice)","The primitive every OpenAI agent is built on"],
+   ["Built-in tools","Web search, file search, code interpreter, computer use, image generation, remote MCP servers","Hosted tools callable from the Responses API"],
+   ["Agents SDK","Open-source, Python and TypeScript, provider-agnostic; handoffs, guardrails, tracing, sessions; since Apr 2026 sandboxed execution, configurable memory and file-system tools","Code-first single and multi-agent orchestration"],
+   ["Managed runtime","Agents API (public beta): runs OpenAI's Codex harness and keeps the session and sandbox","Hosted long-running agents"],
+   ["AgentKit (Oct 2025)","ChatKit and Connector Registry remain; Agent Builder, hosted Evals and reusable prompt objects shut down 30 Nov 2026","Move visual workflows to the Agents SDK and evals to code-based tools such as Promptfoo"],
+   ["Legacy","Assistants API sunset in 2026; migrate to Responses plus Conversations","Do not start new work on it"],
+   ["Apps platform","Apps SDK (apps inside ChatGPT, built on MCP)","Distribute your product to ChatGPT users"],
+   ["Coding","Codex (cloud agent, CLI, IDE, SDK; supports AGENTS.md and MCP)","Agentic software development"],
+   ["Applications","ChatGPT (consumer, Business, Enterprise), ChatGPT Work, Workspace Agents","AI for individuals and organisations"],
+   ["Where it runs","OpenAI API, Microsoft Foundry (Azure OpenAI); gpt-oss on any cloud","Enterprise access through Azure controls"]],
+  s:"Frontier capability, large developer ecosystem, strong coding agent (Codex).",w:"Product churn (Assistants API, Agent Builder and hosted Evals all retired in 2026); keep agent logic and evals in your own code."}
+};
+
+const AWS_DEEP=[
+ {g:"Bedrock AgentCore: the agent platform",intro:"Modular services to build, deploy and operate agents with any framework (LangGraph, LangChain, Strands, CrewAI, LlamaIndex) and any model.",items:[
+  ["Runtime","Serverless agent hosting; each session in its own isolated micro-VM; long-running sessions; Python and Node.js, container or zip","Host each agent (supervisor and specialists) as its own runtime; session isolation stops context leaking between users"],
+  ["Harness","Managed agent loop you configure (model, prompt, tools, memory) instead of writing framework code","Stand up a standard tool-using agent fast; export to code for custom orchestration"],
+  ["Gateway","Managed MCP endpoint turning Lambda functions, OpenAPI or Smithy APIs, API Gateway stages and MCP servers into agent tools; semantic tool search","One governed tool layer shared by all agents"],
+  ["Identity","Agent workload identities, inbound auth (Cognito, Okta, Entra ID, Auth0), token vault for outbound credentials incl. OAuth on a user's behalf","Agents call Slack, Jira or Salesforce as the real user, never exceeding the user's rights"],
+  ["Memory","Short-term memory (raw events per actor and session) and long-term memory from strategies: semantic, user preferences, summaries, episodic","Shared context across agents and sessions; episodic memory learns from past tasks"],
+  ["Policy","Cedar policy engines on a Gateway that allow or deny each tool call deterministically, outside the model","Hard limits no prompt can bypass"],
+  ["Observability","Traces, metrics and logs for agents, tools and models on OpenTelemetry, shown in CloudWatch","Follow one request across supervisor and specialists"],
+  ["Evaluations","Built-in and custom evaluators scoring sessions, traces and tool calls, online and batch","Continuous quality monitoring; regression checks before release"],
+  ["Code Interpreter","Sandboxed environment where agents write and run code","Analysis and charts without access to your servers"],
+  ["Browser","Managed cloud browser sessions agents can drive","Web workflows on portals with no API, isolated from your network"],
+  ["Also","VPC connectivity across services; Optimization (A/B tests of prompts and tool descriptions via Gateway traffic splitting); AgentCore payments (x402); CDK constructs; AgentCore CLI","Private networking, tuning, IaC and fast iteration"],
+  ["Bedrock Agents (older)","Fully managed agent builder with action groups, knowledge bases and supervisor-collaborator multi-agent","Simpler managed agents with less flexibility"]]},
+ {g:"Calling models (Bedrock)",intro:"The managed model layer your agents call for every reasoning step.",items:[
+  ["Foundation models","Claude, Nova, Llama, Mistral and others without infrastructure","Small models for routing, strong models for planning"],
+  ["Converse API","One request format for all chat models with tool use, streaming and images","Standard way agents call models and tools"],
+  ["InvokeModel","Lower-level call in each model's native format","Model-specific features; embeddings"],
+  ["Cross-region inference","Inference profiles spreading requests across regions","More throughput, fewer throttles; check data residency"],
+  ["Provisioned throughput","Reserved model capacity for a term","Guaranteed capacity for steady, high-volume agents"],
+  ["Batch inference","Asynchronous jobs over many prompts from S3 at lower cost","Offline enrichment, bulk classification, evaluation runs"],
+  ["Prompt caching","Reuses a cached long prompt prefix","Cuts cost and latency for long system prompts and tool definitions"],
+  ["Intelligent prompt routing","Routes each request between models in a family by predicted difficulty","Automatic cost and quality balance"]]},
+ {g:"Knowledge and retrieval",intro:"Ground agents in company data.",items:[
+  ["Knowledge Bases","Managed RAG: connectors, chunking, embeddings, vector store, metadata filtering, reranking; Retrieve and RetrieveAndGenerate","A research or support agent's retrieval tool"],
+  ["GraphRAG","Knowledge Bases option building a graph (Neptune Analytics)","Questions needing relationships across documents"],
+  ["Structured data retrieval","Natural language to SQL over warehouses such as Redshift","Data agents answering metric questions"],
+  ["Bedrock Data Automation","Extracts structured data from documents, images, audio and video","Intake agents for invoices, forms, recordings"],
+  ["Amazon Kendra","Enterprise search with connectors and permission awareness","Retriever for large content estates"]]},
+ {g:"Building and customising",intro:"Shape models and workflows to your tasks.",items:[
+  ["Flows","Visual workflow linking prompts, models, knowledge bases and Lambda","Deterministic generative AI pipelines"],
+  ["Prompt management","Versioned, reusable prompt templates","Version each agent's prompts and roll back"],
+  ["Model customisation","Fine-tuning, continued pre-training, distillation","Cheaper specialist agents on narrow tasks"],
+  ["Custom Model Import","Serve your own fine-tuned open-weight model serverless on Bedrock","Use models trained elsewhere with Bedrock APIs"],
+  ["Model evaluation","Automatic, human and LLM-as-judge evaluation of models and RAG","Choose models per agent; check RAG quality"],
+  ["SageMaker AI","Train and host your own models: training jobs, HyperPod, endpoints (real-time, serverless, async, batch), Pipelines, Model Monitor","Custom ML models agents call as tools"]]},
+ {g:"Guardrails and safety",intro:"Filters on what goes in and out of models, plus deterministic limits on what agents can do.",items:[
+  ["Content filters","Block harmful text and images by category with adjustable strength","Safe inputs and outputs"],
+  ["Prompt attack filter","Detects jailbreaks, prompt injection and prompt leakage","Screen user input and retrieved content"],
+  ["Denied topics","Blocks topics you define in plain language","Keep agents in scope"],
+  ["Word filters","Profanity and custom words","Brand and compliance rules"],
+  ["Sensitive information filters","Detect, block or mask PII and regex patterns","Mask account numbers before logs or other agents see them"],
+  ["Contextual grounding checks","Flag responses not supported by sources or not relevant","Catch hallucinations in RAG agents"],
+  ["Automated Reasoning checks","Validate responses against logical rules with explanations","Policy-heavy domains where answers must follow rules"],
+  ["ApplyGuardrail API","Check any text independently of a model, incl. third-party models and messages between agents","Uniform safety across vendors; central enforcement across accounts"],
+  ["AgentCore Policy, IAM, human approval, runtime limits, sandboxes","Deterministic controls on actions, permissions, irreversible steps, loops and untrusted code","Limit blast radius of a hijacked agent"]]},
+ {g:"Security and identity",intro:"Who is calling, what they may do on AWS, and what they may do inside the app.",items:[
+  ["IAM roles and policies","Workload identities; trust policy says who may assume, permission policy says what it may do","One role per agent and per tool, least privilege, exact ARNs"],
+  ["STS","Short-lived credentials when a role is assumed","No stored keys; cross-account access"],
+  ["IAM Identity Center","Workforce single sign-on across accounts","Engineer access; user attributes for ABAC"],
+  ["Amazon Cognito","Customer identity: user pools issue JWTs, identity pools give AWS credentials","Sign-in for agent apps"],
+  ["Verified Permissions","Fine-grained app authorization with Cedar","Check whether a user may approve an action through the agent"],
+  ["IAM Access Analyzer","Finds external sharing, unused access, policy errors","Trim agent roles"],
+  ["KMS and Secrets Manager","Encryption keys; secret storage and rotation","Encrypt memory and stores; keep tool credentials out of prompts"],
+  ["Macie","Discovers sensitive data in S3","Check RAG sources for PII"],
+  ["VPC endpoints, security groups","Private service access and firewalls","Agents reach Bedrock and AgentCore without the internet"],
+  ["WAF, Shield, Network Firewall","Web firewall, DDoS protection, egress inspection","Protect agent APIs and control outbound traffic"],
+  ["Organizations (SCPs, RCPs), Control Tower, Config","Account guardrails, landing zone, compliance rules","Allow only approved models and regions; governed accounts"],
+  ["CloudTrail, GuardDuty, Security Hub, Inspector","Audit, threat detection, findings, vulnerability scans","Audit and protect the whole agent estate"]]},
+ {g:"Observability and evaluation",intro:"Follow one request across every agent, tool and model call, with cost and quality attached.",items:[
+  ["AgentCore Observability","Agent-aware traces, metrics and logs on OpenTelemetry in CloudWatch","Find the slow or failing agent"],
+  ["CloudWatch generative AI observability","Views for model and agent workloads: invocations, tokens, latency, errors","Model usage across all agents"],
+  ["CloudWatch metrics, alarms, Logs Insights","Custom metrics, alarms, dashboards, log queries","Publish each agent's KPI and alarm on it"],
+  ["Application Signals","APM with service maps and SLOs","SLOs on agent APIs"],
+  ["X-Ray and ADOT","Distributed tracing; AWS OpenTelemetry distribution","Trace Lambda, API Gateway, Step Functions"],
+  ["Model invocation logging","Prompts, responses and metadata to S3 or CloudWatch","Audit and eval datasets from real traffic"],
+  ["AgentCore Evaluations, Bedrock evaluation","Online and batch scoring; model and RAG evaluation","Release gates and continuous quality"],
+  ["Third-party","LangSmith, Langfuse, Datadog, RAGAS, Promptfoo","Trace replay, prompt versioning, CI evals"]]},
+ {g:"Compute, orchestration and messaging",intro:"Somewhere to run, something to coordinate, a way to pass work and events.",items:[
+  ["Lambda","Serverless functions, up to 15 minutes","Tool functions, API handlers, short steps"],
+  ["Lambda durable functions","Code-first multi-step workflows with checkpoints and waits up to a year","Human approval and automatic resume"],
+  ["Lambda Managed Instances","Lambda on EC2 instance types you choose","Steady high-volume tools at lower cost"],
+  ["ECS Fargate, EKS, EC2 GPU","Containers, Kubernetes, accelerated instances","Long-running agents, MCP servers, self-hosted models"],
+  ["Step Functions","Durable state machines; Standard (up to a year) and Express (up to 5 minutes)","Outer workflow: retries, Catch, task-token approval, Map for parallel agents"],
+  ["API Gateway","REST, HTTP and WebSocket APIs","Front door; streaming replies"],
+  ["EventBridge","Event bus with routing rules, Scheduler and Pipes","Decouple agents; scheduled runs"],
+  ["SQS and SNS","Queues with DLQs; publish-subscribe fan-out","Buffer bursts; reliable hand-off; notify many"],
+  ["Kinesis, AppSync","Real-time streams; GraphQL subscriptions","Telemetry to monitoring agents; push progress to UIs"]]},
+ {g:"Data, memory and vector stores",intro:"Working state, conversation memory, knowledge and files each need the right store.",items:[
+  ["AgentCore Memory","Managed short- and long-term agent memory","Context and learned facts across agents"],
+  ["DynamoDB","Serverless key-value; TTL, conditional writes, global tables","Agent state, idempotency keys, checkpoints, KPI records"],
+  ["S3 and S3 Vectors","Object storage; low-cost vector storage and query","RAG sources, large intermediate results, huge vector indexes"],
+  ["OpenSearch Serverless","Hybrid keyword plus vector search","Default Knowledge Base vector store"],
+  ["Aurora PostgreSQL pgvector","Relational database with vectors","Vectors joined with business data"],
+  ["ElastiCache, MemoryDB","In-memory stores with vector search","Semantic cache, session cache, rate limits"],
+  ["Neptune Analytics","Graph database and analytics","GraphRAG and knowledge graphs"],
+  ["Redshift, Athena, Glue","Warehouse, serverless SQL, data catalog","Analytics agents and data preparation"]]},
+ {g:"Networking, delivery and developer tools",intro:"Connectivity, infrastructure as code and the SDKs you build with.",items:[
+  ["VPC, NAT, endpoints, Transit Gateway","Private networks, egress, private service access, hub connectivity","Private agents reaching tools across accounts"],
+  ["Route 53, CloudFront, ELB","DNS failover, CDN, load balancing","Resilient agent front ends"],
+  ["CDK, CloudFormation, Terraform, SAM","Infrastructure as code","Agents, gateways, memory, roles and alarms as code"],
+  ["CodePipeline, CodeBuild, GitHub Actions","CI/CD","Build, test, evaluate, deploy through stages"],
+  ["Strands Agents SDK","AWS open-source model-driven agent framework","Native agents on Bedrock and AgentCore"],
+  ["Kiro, Amazon Q Developer","AWS AI coding tools","Faster agent and infrastructure development"]]}
+];
+
+const PATTERNS=[
+ ["Supervisor","One agent plans, delegates to specialists, checks results, decides next step","Clear decomposition; audit and approval needed","Supervisor becomes a bottleneck and single point of failure"],
+ ["Graph (state machine)","Nodes and edges defined up front; conditional edges route on state","Known process with branches, retries, human checkpoints","Rigid; new paths need code changes"],
+ ["Swarm / handoff","Peers pass control based on the conversation","Open-ended conversations, routing in customer service","Loops, unclear ownership, harder to test"],
+ ["Hierarchical","Supervisors of supervisors","Large domains with sub-teams of agents","Latency and cost multiply per layer"],
+ ["Event-driven","Agents publish and subscribe to events on a bus or queue","High volume, loosely coupled, independent scaling","Harder to trace end to end without correlation IDs"],
+ ["Shared state (blackboard)","Agents read and write a typed shared state","Agents building on each other's work","State contention; needs schema versioning"]
+];
+const DESIGN=[
+ ["ReAct","Reason, act (call a tool), observe the result, repeat until done. The default agent loop."],
+ ["Planning","Break a goal into steps up front, then execute. Better for long tasks; re-plan when steps fail."],
+ ["Reflection","The agent or a second model critiques the output and revises it. Raises quality at extra cost."],
+ ["Tool use","The model emits structured calls to defined functions; code executes them and returns results."],
+ ["RAG","Retrieve relevant documents, then answer from them with citations. Grounds answers in your data."],
+ ["Memory","Short-term context within a run, long-term facts and preferences across sessions."],
+ ["Routing","A cheap classifier sends each request to the right model, agent or workflow."],
+ ["Evaluator-optimizer","One component generates, another scores against criteria, loop until the bar is met."],
+ ["Human in the loop","Pause for approval before irreversible or high-impact actions."]
+];
+const MEMORY=[
+ ["Working state","Current step, inputs, tool results, retry count","One run","Step Functions state, LangGraph checkpointer on DynamoDB"],
+ ["Session (short-term)","Recent messages, summarised older turns","One conversation","AgentCore Memory short-term, DynamoDB with TTL, ElastiCache"],
+ ["Long-term","Facts, preferences, past outcomes (semantic, episodic)","Months","AgentCore Memory long-term, Memory Bank, vector store"],
+ ["Large artifacts","Files, reports, intermediate data","As needed","S3, with only the path kept in state"]
+];
+const FAILURE=[
+ ["Classify the error","Transient (throttling, timeout): retry with exponential backoff and jitter. Permanent (bad input, auth): do not retry; route to a fallback."],
+ ["Idempotency","Every action carries a key; a conditional write records it so a retry has the same effect as one run."],
+ ["Fallbacks","Another model, a simpler deterministic path, or a cached answer."],
+ ["Checkpoint and resume","Resume from the last good step instead of restarting the whole run."],
+ ["Compensation (saga)","If a later step fails after an earlier one changed something, run an undo action for the earlier step."],
+ ["Escalate","Dead-letter queue and human escalation with full context attached."],
+ ["Loop guards","Caps on steps, tokens, time and cost per run; stop when state stops changing."]
+];
+const CHECK=[
+ "Each agent has one primary KPI with a baseline measured before launch",
+ "One IAM role (or identity) per agent with least privilege and exact resource ARNs",
+ "Tool calls pass through a gateway with deterministic policy checks",
+ "Users' identity propagates to tools and retrieval so agents never exceed user rights",
+ "Guardrails on inputs and outputs, including content retrieved from documents and tools",
+ "Human approval for irreversible or external actions",
+ "Hard limits on steps, tokens, time and cost per run",
+ "Retries with backoff, idempotency keys, fallbacks and a dead-letter path",
+ "State checkpointed after every step; large data passed by reference",
+ "Model routing and caching in place to control cost",
+ "Golden dataset and automated evals gate every prompt, model and code change",
+ "Adversarial tests for prompt injection, jailbreak and data exfiltration in CI",
+ "End-to-end tracing with a correlation ID across all agents and tools",
+ "Dashboards and alarms for latency, errors, throttles, cost and KPIs",
+ "Audit log of who triggered what, what the agent saw, decided and did, and who approved",
+ "Private networking for model and tool traffic where data is sensitive",
+ "Data residency confirmed for every model and region in use",
+ "Staged rollout: shadow mode, canary, then full release",
+ "Kill switch to disable an agent instantly",
+ "Runbook and owner for each agent in production"
+];
+const PROTO=[
+ ["MCP (Model Context Protocol)","Open protocol connecting AI apps and agents to tools, data and prompts; created by Anthropic in Nov 2024, now community-governed; 700M+ monthly SDK downloads","The universal tool layer: wrap a tool once, use it from any agent"],
+ ["A2A (Agent2Agent)","Open protocol for agents to discover each other (agent cards) and exchange tasks; created by Google, now open-governed","Agents from different teams and vendors collaborate"],
+ ["Agent Skills","Open format packaging instructions, scripts and resources an agent loads on demand; opened by Anthropic in Dec 2025","Portable, reusable know-how across agent products"],
+ ["AGENTS.md","Repo file telling coding agents how to work in that codebase","Consistent guidance for Codex, Claude Code, Copilot and others"],
+ ["OpenTelemetry GenAI conventions","Standard attributes for tracing model calls, tools and agents","Vendor-neutral observability"],
+ ["OAuth 2.1","Authorization standard used by remote MCP servers","Secure, per-user access to tools"]
+];
+const MCPRISK=[
+ ["Tool poisoning","A malicious server hides instructions in a tool description","Vetted servers only; review and pin definitions; central allow-list"],
+ ["Rug pull","A tool's definition changes after approval","Pin versions; alert on changes; re-approve"],
+ ["Injection through results","Tool output carries instructions the model follows","Treat results as data; guardrails; no high-risk tools in the same step"],
+ ["Excessive permissions","Server credentials can do far more than needed","Scope credentials per tool; per-user OAuth"],
+ ["Confused deputy","A server acts with its own broad rights for a user who lacks them","Check end-user permissions at the server; propagate identity"],
+ ["Supply chain","Community servers run with your privileges","Sandboxes or containers; dependency scanning; prefer official servers"]
+];
+const FW=[
+ ["LangGraph / LangChain","LangChain","Graph-based, stateful multi-agent workflows; large integration library"],
+ ["CrewAI","CrewAI","Role-based agent teams with simple setup"],
+ ["LlamaIndex","LlamaIndex","Retrieval-heavy and document agents"],
+ ["Pydantic AI","Pydantic","Type-safe Python agents"],
+ ["Strands Agents","AWS","Model-driven agents, native to Bedrock and AgentCore"],
+ ["ADK","Google","Code-first agents, native to Google's Agent Platform"],
+ ["Microsoft Agent Framework","Microsoft","Python and .NET agents, native to Foundry"],
+ ["OpenAI Agents SDK","OpenAI","Handoffs, guardrails, tracing; provider-agnostic"],
+ ["Claude Agent SDK","Anthropic","The Claude Code harness for custom agents"]
+];
+const OPENLIST=[
+ ["Open-weight models","Meta Llama, Google Gemma, Mistral, Alibaba Qwen, DeepSeek, OpenAI gpt-oss. Run where data cannot leave, or to cut cost at high volume."],
+ ["Serving engines","vLLM and SGLang for high-throughput serving; Ollama and llama.cpp for local; Hugging Face hub and inference."],
+ ["Evaluation","Promptfoo, RAGAS, DeepEval, Inspect."],
+ ["Observability","Langfuse, Arize Phoenix, LangSmith (commercial), all accepting OpenTelemetry."]
+];
+const NEEDS=[
+ ["Agents on an existing AWS estate, maximum control","Bedrock + AgentCore + Strands or LangGraph","Modular services, deep IAM and networking, many models."],
+ ["Agents inside Microsoft 365 and Teams","Copilot Studio (business builders) or Foundry Agent Service (developers), governed by Agent 365","Native distribution and Entra identity."],
+ ["An integrated Google stack with a strong data platform","Gemini Enterprise Agent Platform + ADK, surfaced in the Gemini Enterprise app","Chips to app, BigQuery, Agent Gateway governance."],
+ ["Fastest path to a production agent with no infrastructure","Claude Managed Agents, OpenAI Agents API, or a cloud's managed runtime","Harness, sandbox, state and tracing provided."],
+ ["Best coding agent","Claude Code, Codex or GitHub Copilot","Purpose-built agentic coding tools."],
+ ["Data must not leave your environment","Open-weight models (Llama, Gemma, Qwen, gpt-oss) on your own GPUs with vLLM","Full control of data and model."],
+ ["Avoid lock-in","MCP for tools, A2A between agents, OpenTelemetry for traces, a provider-agnostic framework","Swap models and runtimes without rewrites."],
+ ["Lowest cost at volume","Small models (Haiku, Luna, Flash, Nova) with routing to large ones only when needed; caching; batch","Most requests do not need the frontier model."]
+];
+const PATTERNS2=[
+ ["One cloud, many models","Run on your primary cloud's platform and call Claude, GPT and the cloud's own models through it, under one set of controls and one bill."],
+ ["Model routing","A small model classifies each request and routes hard cases to a frontier model; can cut model cost severalfold."],
+ ["Shared tool layer","Expose internal systems once as MCP servers behind a gateway (AgentCore Gateway, Agent Gateway, Foundry toolboxes) so agents on any framework can use them."],
+ ["Cross-platform agents via A2A","A Copilot agent delegates to a Google or AWS agent owned by another team."],
+ ["Evals you own","Keep golden datasets and scoring in your repo (Promptfoo, RAGAS), independent of any vendor's hosted eval tool."]
+];
+const VQS=["Where is data processed and stored, and is it used for training?","Which regions host which models (data residency)?","How are agents identified, authorised and audited?","What happens to my agents if a product is retired, and can I export them?","What are the quotas, and how is capacity guaranteed?"];
+const GLOSS=[
+ ["Agent","Software that uses a model to decide its own next steps and call tools to reach a goal"],
+ ["Agent harness","The loop around the model: builds context, calls tools, handles errors, decides when to stop"],
+ ["A2A","Agent2Agent protocol for agents to discover and delegate to each other"],
+ ["Context window","The amount of text (tokens) a model can consider at once"],
+ ["Distillation","Training a small model to imitate a large one on a narrow task"],
+ ["Embedding","A vector of numbers representing meaning, used for semantic search"],
+ ["Evals","Automated tests that score model or agent outputs against expected results"],
+ ["Fine-tuning","Further training a model on your examples to change its behaviour or style"],
+ ["Foundation model","A large model trained on broad data, adaptable to many tasks"],
+ ["Grounding","Basing answers on retrieved, citable sources"],
+ ["Guardrails","Filters and rules applied to model inputs, outputs or actions"],
+ ["Hallucination","A confident answer not supported by facts or sources"],
+ ["Human in the loop","A person approves or corrects an agent's step before it continues"],
+ ["Idempotency","Running an action twice has the same effect as running it once"],
+ ["Inference","Running a trained model to produce output"],
+ ["LLM-as-judge","Using a model to score another model's output against a rubric"],
+ ["MCP","Model Context Protocol, the standard for connecting agents to tools and data"],
+ ["Memory","Recent conversation context (short-term) vs facts and preferences kept across sessions (long-term)"],
+ ["Model routing","Sending each request to the cheapest model able to handle it"],
+ ["Multi-agent system","Several specialised agents coordinated by a supervisor, a graph or hand-offs"],
+ ["Open-weight model","A model whose weights are published so anyone can run it"],
+ ["Prompt caching","Reusing a processed prompt prefix to cut cost and latency"],
+ ["Prompt injection","Hidden instructions in input or retrieved content that try to hijack a model"],
+ ["RAG","Retrieval-augmented generation: retrieve relevant documents, then answer from them"],
+ ["Reasoning model","A model that spends extra compute thinking before answering; often adjustable effort"],
+ ["Sandbox","An isolated environment where agent code or browsing cannot harm other systems"],
+ ["Skill","A packaged set of instructions and resources an agent loads for a specific task"],
+ ["Token","The unit of text models read and write, and the unit of billing"],
+ ["Tool use","The model requesting a defined function with structured arguments (function calling)"],
+ ["Vector store","A database that searches embeddings by similarity"]
+];
+const SOURCES=[
+ ["Google",[["Introducing Gemini Enterprise Agent Platform","https://cloud.google.com/blog/products/ai-machine-learning/introducing-gemini-enterprise-agent-platform"],["Agent Platform release notes","https://docs.cloud.google.com/gemini-enterprise-agent-platform/docs/release-notes"],["260 things announced at Google Cloud Next '26","https://cloud.google.com/blog/topics/google-cloud-next/google-cloud-next-2026-wrap-up"]]],
+ ["Microsoft",[["What's new in Microsoft Foundry, Build 2026","https://devblogs.microsoft.com/foundry/whats-new-in-microsoft-foundry-build-2026/"],["Foundry Agent Service at Build 2026","https://devblogs.microsoft.com/foundry/agent-service-build2026/"],["Microsoft agents overview","https://learn.microsoft.com/en-us/agents/"]]],
+ ["OpenAI",[["Release notes (GPT-5.6)","https://openai.com/products/release-notes/"],["Introducing AgentKit, with wind-down update","https://openai.com/index/introducing-agentkit/"],["API deprecations","https://developers.openai.com/api/docs/deprecations"],["The next evolution of the Agents SDK","https://openai.com/index/the-next-evolution-of-the-agents-sdk/"]]],
+ ["Anthropic",[["Claude Managed Agents","https://claude.com/blog/claude-managed-agents"],["Agent Skills docs","https://platform.claude.com/docs/en/skills"],["Skills over MCP, Tasks and Elicitation","https://thenewstack.io/mcp-skills-tasks-claude/"]]],
+ ["AWS",[["Amazon Bedrock AgentCore FAQs","https://aws.amazon.com/bedrock/agentcore/faqs/"],["AgentCore developer guide","https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/what-is-bedrock-agentcore.html"],["Amazon Bedrock Guardrails","https://aws.amazon.com/bedrock/guardrails/"],["Lambda durable functions","https://aws.amazon.com/about-aws/whats-new/2025/12/lambda-durable-multi-step-applications-ai-workflows"]]]
+];
+
+/* helpers */
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const slug=s=>s.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
+const store={get(k,d){try{const v=localStorage.getItem(k);return v===null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const table=(el,head,rows,idPrefix)=>{el.innerHTML="<thead><tr>"+head.map(h=>"<th>"+esc(h)+"</th>").join("")+"</tr></thead><tbody>"+rows.map(r=>"<tr"+(idPrefix?' id="'+idPrefix+slug(r[0])+'"':"")+">"+r.map(c=>"<td>"+esc(c)+"</td>").join("")+"</tr>").join("")+"</tbody>"};
+const INDEX=[];
+const addIdx=(title,text,sec,anchor)=>INDEX.push({title,text,sec,anchor});
+
+/* nav */
+$("#side").innerHTML=SECTIONS.map((s,i)=>'<a href="#'+s[0]+'" data-sec="'+s[0]+'"><span class="num">'+String(i).padStart(2,"0")+"</span>"+esc(s[1])+"</a>").join("")+'<div class="meta">Last verified 15 Dec 2026<br>Press <code>/</code> to search</div>';
+
+/* stats */
+const awsCount=AWS_DEEP.reduce((n,g)=>n+g.items.length,0);
+const vendorCount=Object.values(VD).reduce((n,v)=>n+v.areas.length,0);
+$("#stats").innerHTML=[[5,"vendors compared"],[MATRIX.length,"capability layers mapped"],[vendorCount,"vendor component areas"],[awsCount,"AWS components explained"],[GLOSS.length,"glossary terms"]].map(s=>'<div class="stat"><b>'+s[0]+"</b><span>"+s[1]+"</span></div>").join("");
+
+/* stack */
+const rowsByName=Object.fromEntries(MATRIX.map(r=>[r[0],r]));
+$("#layers").innerHTML=LAYERS.filter(l=>l.id!=="trust").map(l=>'<button class="layer" data-layer="'+l.id+'"><b>'+esc(l.name)+"</b><span>"+esc(l.line)+"</span></button>").join("");
+function showLayer(id){
+  const l=LAYERS.find(x=>x.id===id);
+  document.querySelectorAll("[data-layer]").forEach(b=>b.classList.toggle("sel",b.dataset.layer===id));
+  let h="<h3>"+esc(l.name)+'</h3><p style="color:var(--ink2)">'+esc(l.does)+'</p><p style="font-size:14px"><b>Key question:</b> '+esc(l.q)+'</p><div class="vgrid">';
+  VENDORS.forEach((v,i)=>{h+='<div class="vcell"><div class="vname"><span class="dot" style="width:9px;height:9px;border-radius:50%;background:'+v.color+'"></span>'+v.name+"</div>";l.rows.forEach(r=>{h+='<div class="row">'+esc(r)+"</div><div>"+esc(rowsByName[r][i+1])+"</div>"});h+="</div>"});
+  $("#layerDetail").innerHTML=h+"</div>";
+}
+document.querySelectorAll("[data-layer]").forEach(b=>b.addEventListener("click",()=>showLayer(b.dataset.layer)));
+showLayer("agents");
+LAYERS.forEach(l=>addIdx(l.name,l.does+" "+l.line,"The AI stack","stack"));
+
+/* matrix */
+let vOn=store.get("vOn",VENDORS.map(v=>v.id));
+function renderMatrix(){
+  const head=["Layer"].concat(VENDORS.map(v=>v.name));
+  const t=$("#matrixTable");
+  t.innerHTML="<thead><tr>"+head.map((h,i)=>"<th"+(i?' data-v="'+VENDORS[i-1].id+'"':"")+">"+(i?'<span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:'+VENDORS[i-1].color+';margin-right:6px"></span>':"")+esc(h)+"</th>").join("")+"</tr></thead><tbody>"+MATRIX.map(r=>'<tr id="m-'+slug(r[0])+'">'+r.map((c,i)=>"<td"+(i?' data-v="'+VENDORS[i-1].id+'"':"")+">"+esc(c)+"</td>").join("")+"</tr>").join("")+"</tbody>";
+  applyVendors();
+}
+function applyVendors(){
+  document.querySelectorAll("#matrixTable [data-v]").forEach(c=>c.classList.toggle("hide",!vOn.includes(c.dataset.v)));
+  $("#vendorPills").innerHTML=VENDORS.map(v=>'<span class="pill '+(vOn.includes(v.id)?"on":"off")+'" data-vp="'+v.id+'" role="button" tabindex="0"><span class="dot" style="background:'+v.color+'"></span>'+v.name+"</span>").join("")+'<span class="pill" data-vp="all" role="button" tabindex="0">Show all</span>';
+  document.querySelectorAll("[data-vp]").forEach(p=>p.onclick=()=>{const id=p.dataset.vp;if(id==="all")vOn=VENDORS.map(v=>v.id);else vOn=vOn.includes(id)?vOn.filter(x=>x!==id):vOn.concat(id);if(!vOn.length)vOn=[id];store.set("vOn",vOn);applyVendors()});
+}
+renderMatrix();
+$("#matrixFilter").addEventListener("input",e=>{const q=e.target.value.toLowerCase().trim();document.querySelectorAll("#matrixTable tbody tr").forEach(tr=>tr.classList.toggle("hide",q&&!tr.textContent.toLowerCase().includes(q)))});
+MATRIX.forEach(r=>addIdx(r[0],VENDORS.map((v,i)=>v.name+": "+r[i+1]).join(" | "),"Who offers what","m-"+slug(r[0])));
+
+/* vendor tabs */
+let curV=store.get("curV","aws");
+function renderVendor(id){
+  curV=id;store.set("curV",id);
+  $("#vendorTabs").innerHTML=VENDORS.map(v=>'<button class="tab'+(v.id===id?" active":"")+'" role="tab" aria-selected="'+(v.id===id)+'" data-tab="'+v.id+'"><span style="width:9px;height:9px;border-radius:50%;background:'+v.color+'"></span>'+v.name+"</button>").join("");
+  const d=VD[id];
+  $("#vendorPanel").innerHTML='<p style="color:var(--ink2)">'+esc(d.strategy)+'</p><div class="toolbar"><input class="filter" id="areaFilter" type="search" placeholder="Filter '+esc(VENDORS.find(v=>v.id===id).name)+' components"></div><div class="areas">'+d.areas.map(a=>'<div class="area" id="v-'+id+"-"+slug(a[0])+'"><h4>'+esc(a[0])+'</h4><div class="comp">'+esc(a[1])+'</div><div class="what">'+esc(a[2])+"</div></div>").join("")+'</div><div class="sw"><div class="s"><b>Strengths</b>'+esc(d.s)+'</div><div class="w"><b>Watch</b>'+esc(d.w)+"</div></div>";
+  document.querySelectorAll("[data-tab]").forEach(t=>t.onclick=()=>renderVendor(t.dataset.tab));
+  $("#areaFilter").addEventListener("input",e=>{const q=e.target.value.toLowerCase().trim();document.querySelectorAll("#vendorPanel .area").forEach(a=>a.classList.toggle("hide",q&&!a.textContent.toLowerCase().includes(q)))});
+}
+renderVendor(curV);
+Object.entries(VD).forEach(([id,d])=>d.areas.forEach(a=>addIdx(a[0]+" ("+VENDORS.find(v=>v.id===id).name+")",a[1]+" "+a[2],"Vendor deep dives","v-"+id+"-"+slug(a[0]))));
+
+/* aws deep */
+$("#awsDeep").innerHTML=AWS_DEEP.map((g,gi)=>'<details class="acc" id="aws-'+slug(g.g)+'"'+(gi===0?" open":"")+'><summary>'+esc(g.g)+' <span class="count">'+g.items.length+' items</span></summary><div class="accbody"><p style="color:var(--ink2);font-size:14px;margin:0 0 6px">'+esc(g.intro)+'</p><div class="tablewrap"><table><thead><tr><th>Component</th><th>What it is</th><th>Use in a multi-agent system</th></tr></thead><tbody>'+g.items.map(it=>'<tr id="a-'+slug(g.g)+"-"+slug(it[0])+'">'+it.map(c=>"<td>"+esc(c)+"</td>").join("")+"</tr>").join("")+"</tbody></table></div></div></details>").join("");
+AWS_DEEP.forEach(g=>g.items.forEach(it=>addIdx(it[0]+" (AWS)",it[1]+" "+it[2],"AWS in depth","a-"+slug(g.g)+"-"+slug(it[0]))));
+$("#awsFilter").addEventListener("input",e=>{const q=e.target.value.toLowerCase().trim();document.querySelectorAll("#awsDeep details").forEach(d=>{let any=false;d.querySelectorAll("tbody tr").forEach(tr=>{const m=!q||tr.textContent.toLowerCase().includes(q);tr.classList.toggle("hide",!m);if(m)any=true});d.classList.toggle("hide",!any);if(q&&any)d.open=true})});
+$("#expandAll").onclick=()=>document.querySelectorAll("#awsDeep details").forEach(d=>d.open=true);
+$("#collapseAll").onclick=()=>document.querySelectorAll("#awsDeep details").forEach(d=>d.open=false);
+
+/* concepts */
+table($("#patternsTable"),["Pattern","How it works","Choose it when","Watch out for"],PATTERNS,"p-");
+PATTERNS.forEach(p=>addIdx(p[0]+" pattern",p[1]+" "+p[2],"Agentic concepts","p-"+slug(p[0])));
+$("#designPatterns").innerHTML=DESIGN.map(d=>'<div class="area" id="d-'+slug(d[0])+'"><h4>'+esc(d[0])+'</h4><div class="what" style="color:var(--ink2)">'+esc(d[1])+"</div></div>").join("");
+DESIGN.forEach(d=>addIdx(d[0],d[1],"Agentic concepts","d-"+slug(d[0])));
+table($("#memoryTable"),["Kind","What it holds","Lifetime","Typical store"],MEMORY,"mem-");
+MEMORY.forEach(m=>addIdx(m[0]+" memory",m[1]+" "+m[3],"Agentic concepts","mem-"+slug(m[0])));
+$("#failureCards").innerHTML=FAILURE.map(f=>'<div class="area" id="f-'+slug(f[0])+'"><h4>'+esc(f[0])+'</h4><div class="what" style="color:var(--ink2)">'+esc(f[1])+"</div></div>").join("");
+FAILURE.forEach(f=>addIdx(f[0],f[1],"Agentic concepts","f-"+slug(f[0])));
+let done=store.get("checks",[]);
+function renderChecks(){
+  $("#checklist").innerHTML=CHECK.map((c,i)=>'<label class="check'+(done.includes(i)?" done":"")+'"><input type="checkbox" data-ci="'+i+'"'+(done.includes(i)?" checked":"")+"><span>"+esc(c)+"</span></label>").join("");
+  const pct=Math.round(done.length/CHECK.length*100);$("#progBar").style.width=pct+"%";$("#progText").textContent=done.length+" of "+CHECK.length+" done ("+pct+"%)";
+  document.querySelectorAll("[data-ci]").forEach(cb=>cb.onchange=()=>{const i=+cb.dataset.ci;done=cb.checked?done.concat(i):done.filter(x=>x!==i);store.set("checks",done);renderChecks()});
+}
+renderChecks();
+CHECK.forEach(c=>addIdx("Checklist item",c,"Agentic concepts","checklist"));
+
+/* open */
+table($("#protoTable"),["Standard","What it is","Why it matters"],PROTO,"o-");
+PROTO.forEach(p=>addIdx(p[0],p[1]+" "+p[2],"Open standards","o-"+slug(p[0])));
+table($("#mcpRiskTable"),["Risk","What happens","Mitigation"],MCPRISK,"r-");
+MCPRISK.forEach(r=>addIdx(r[0]+" (MCP risk)",r[1]+" "+r[2],"Open standards","r-"+slug(r[0])));
+table($("#fwTable"),["Framework","Origin","Best for"],FW,"fw-");
+FW.forEach(f=>addIdx(f[0],f[1]+" framework. "+f[2],"Open standards","fw-"+slug(f[0])));
+$("#openList").innerHTML=OPENLIST.map(o=>'<div class="area" id="ol-'+slug(o[0])+'"><h4>'+esc(o[0])+'</h4><div class="what" style="color:var(--ink2)">'+esc(o[1])+"</div></div>").join("");
+OPENLIST.forEach(o=>addIdx(o[0],o[1],"Open standards","ol-"+slug(o[0])));
+
+/* choose */
+$("#needs").innerHTML=NEEDS.map((n,i)=>'<button class="need" data-need="'+i+'">'+esc(n[0])+"</button>").join("");
+function showNeed(i){document.querySelectorAll("[data-need]").forEach(b=>b.classList.toggle("sel",+b.dataset.need===i));const n=NEEDS[i];$("#answer").innerHTML='<div class="card"><div style="font-size:13px;color:var(--ink3);font-family:var(--mono)">If you need: '+esc(n[0])+'</div><p style="margin:8px 0 4px"><b>Usually choose:</b> '+esc(n[1])+'</p><p style="margin:0;color:var(--ink2)">Why: '+esc(n[2])+"</p></div>"}
+document.querySelectorAll("[data-need]").forEach(b=>b.onclick=()=>showNeed(+b.dataset.need));
+showNeed(0);
+NEEDS.forEach(n=>addIdx("Choose: "+n[0],n[1]+" "+n[2],"How to choose","choose"));
+$("#patterns2").innerHTML=PATTERNS2.map((p,i)=>'<div class="area"><h4>'+(i+1)+". "+esc(p[0])+'</h4><div class="what" style="color:var(--ink2)">'+esc(p[1])+"</div></div>").join("");
+PATTERNS2.forEach(p=>addIdx(p[0],p[1],"How to choose","choose"));
+$("#vendorQs").innerHTML=VQS.map(q=>"<li>"+esc(q)+"</li>").join("");
+
+/* glossary */
+$("#gloss").innerHTML=GLOSS.map(g=>'<div class="term" id="g-'+slug(g[0])+'"><b>'+esc(g[0])+"</b><span>"+esc(g[1])+"</span></div>").join("");
+GLOSS.forEach(g=>addIdx(g[0]+" (glossary)",g[1],"Glossary","g-"+slug(g[0])));
+$("#glossFilter").addEventListener("input",e=>{const q=e.target.value.toLowerCase().trim();document.querySelectorAll("#gloss .term").forEach(t=>t.classList.toggle("hide",q&&!t.textContent.toLowerCase().includes(q)))});
+let deck=GLOSS.map((_,i)=>i),fi=0;
+function showCard(){const g=GLOSS[deck[fi]];$("#fc").classList.remove("flip");$("#fcFront").textContent=g[0];$("#fcBack").textContent=g[1];$("#fcPos").textContent=(fi+1)+" / "+deck.length}
+const flip=()=>$("#fc").classList.toggle("flip");
+$("#fc").onclick=flip;$("#fc").onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();flip()}};
+$("#fcFlip").onclick=flip;
+$("#fcNext").onclick=()=>{fi=(fi+1)%deck.length;showCard()};
+$("#fcPrev").onclick=()=>{fi=(fi-1+deck.length)%deck.length;showCard()};
+$("#fcShuffle").onclick=()=>{for(let i=deck.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[deck[i],deck[j]]=[deck[j],deck[i]]}fi=0;showCard()};
+showCard();
+
+/* sources */
+$("#sourceList").innerHTML=SOURCES.map(s=>'<div class="card"><b style="font-family:var(--mono)">'+esc(s[0])+'</b><ul style="margin:8px 0 0;padding-left:18px;font-size:14px">'+s[1].map(l=>'<li><a href="'+esc(l[1])+'" target="_blank" rel="noopener">'+esc(l[0])+"</a></li>").join("")+"</ul></div>").join("");
+
+/* global search */
+const qi=$("#q"),res=$("#results");let act=-1,hits=[];
+function jump(anchor){
+  res.classList.remove("open");
+  let el=document.getElementById(anchor);
+  if(anchor.startsWith("v-")){const vid=anchor.split("-")[1];if(curV!==vid)renderVendor(vid);el=document.getElementById(anchor);location.hash="vendors"}
+  if(el){const d=el.closest("details");if(d)d.open=true;el.classList.remove("hide");if(el.closest(".hide"))el.closest(".hide").classList.remove("hide");el.scrollIntoView({behavior:"smooth",block:"center"});el.classList.add("hl");setTimeout(()=>el.classList.remove("hl"),2200)}
+}
+function mark(s,q){const i=s.toLowerCase().indexOf(q);if(i<0)return esc(s);return esc(s.slice(0,i))+"<mark>"+esc(s.slice(i,i+q.length))+"</mark>"+esc(s.slice(i+q.length))}
+function search(){
+  const q=qi.value.toLowerCase().trim();act=-1;
+  if(q.length<2){res.classList.remove("open");return}
+  const terms=q.split(/\s+/);
+  hits=INDEX.map(x=>{const t=(x.title+" "+x.text).toLowerCase();if(!terms.every(w=>t.includes(w)))return null;return {x,score:(x.title.toLowerCase().includes(q)?10:0)+(x.title.toLowerCase().startsWith(q)?5:0)}}).filter(Boolean).sort((a,b)=>b.score-a.score).slice(0,40);
+  res.innerHTML=hits.length?hits.map((h,i)=>{const t=h.x.text;const p=t.toLowerCase().indexOf(terms[0]);const snip=(p>40?"...":"")+t.slice(Math.max(0,p-40),p+110)+(t.length>p+110?"...":"");return '<a class="result" data-i="'+i+'"><small>'+esc(h.x.sec)+"</small><b>"+mark(h.x.title,terms[0])+'</b><div style="font-size:13px;color:var(--ink2)">'+mark(snip,terms[0])+"</div></a>"}).join(""):'<div class="result"><small>No matches</small>Try another term, e.g. memory, MCP, guardrails</div>';
+  res.classList.add("open");
+  res.querySelectorAll("[data-i]").forEach(a=>a.onclick=()=>jump(hits[+a.dataset.i].x.anchor));
+}
+qi.addEventListener("input",search);
+qi.addEventListener("keydown",e=>{const items=res.querySelectorAll("[data-i]");if(e.key==="ArrowDown"){act=Math.min(act+1,items.length-1);e.preventDefault()}else if(e.key==="ArrowUp"){act=Math.max(act-1,0);e.preventDefault()}else if(e.key==="Enter"&&items.length){jump(hits[Math.max(act,0)].x.anchor);return}else if(e.key==="Escape"){res.classList.remove("open");qi.blur();return}items.forEach((it,i)=>it.classList.toggle("active",i===act));if(items[act])items[act].scrollIntoView({block:"nearest"})});
+document.addEventListener("click",e=>{if(!e.target.closest(".search"))res.classList.remove("open")});
+document.addEventListener("keydown",e=>{if(e.key==="/"&&document.activeElement.tagName!=="INPUT"){e.preventDefault();qi.focus()}});
+
+/* theme */
+const setTheme=t=>{document.documentElement.dataset.theme=t;$("#themeBtn").textContent=t==="light"?"Dark":"Light";store.set("theme",t)};
+setTheme(store.get("theme","dark"));
+$("#themeBtn").onclick=()=>setTheme(document.documentElement.dataset.theme==="light"?"dark":"light");
+
+/* nav active, menu, top */
+const links=[...document.querySelectorAll("nav.side a")];
+const obs=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting)links.forEach(a=>a.classList.toggle("active",a.dataset.sec===en.target.id))}),{rootMargin:"-40% 0px -55% 0px"});
+document.querySelectorAll("main section").forEach(s=>obs.observe(s));
+$("#menuBtn").onclick=()=>$("#side").classList.toggle("open");
+links.forEach(a=>a.addEventListener("click",()=>$("#side").classList.remove("open")));
+window.addEventListener("scroll",()=>$("#toTop").classList.toggle("show",scrollY>800));
+$("#toTop").onclick=()=>scrollTo({top:0,behavior:"smooth"});
+</script>
+</body>
+</html>
